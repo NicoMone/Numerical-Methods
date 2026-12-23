@@ -11,7 +11,7 @@ Useful scripts used to study numerical methods during the course held at the Uni
 
 
 ## - numerical solution of ODEs &amp; PDEs
-- **test.cpp**: approximates the derivative of sin(x) using centered differences;
+- **test.cpp**: approximates the derivative of sin(x) using centered differences, the result can be visualized with **test_visualization.py**;
 
 - **lax.f**: Fortran 77 program to make a parallel between Lax and Lax-Wendroff, starts from a gaussian wave $u(x,0)=exp{-x^2 /2}\*cos(6.3x)$ and then solves advection;
 - **lax1.f**: simplified version of the above program containing just Lax method;
