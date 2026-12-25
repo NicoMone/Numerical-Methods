@@ -37,9 +37,9 @@ int main()  {
     
     static double ff[M][N];
     const double L = 8*pi, dx= L / N; // dominio spaziale 
-    const double T = 3, dt= T / M; // dominio temporale
+    const double T = 5, dt= T / M; // dominio temporale
     double v = 0.01; // viscosità cinematica, coefficiente di diffusione
-    double c = 2.0; // velocità di propagazione
+    double c = 40; // velocità di propagazione
 
     // stabilità numerica: dt <= dx^2 / (2*v) per la diffusione, dt <= dx / c per la convezione
     // dt=0.00001; dx=0.02; v=2.31; c=1.0

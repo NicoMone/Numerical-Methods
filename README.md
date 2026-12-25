@@ -16,14 +16,14 @@ Useful scripts used to study numerical methods during the course held at the Uni
 - **lax.f**: Fortran 77 program to make a parallel between Lax and Lax-Wendroff, starts from a gaussian wave $u(x,0)=exp{-x^2 /2}\*cos(6.3x)$ and then solves advection;
 - **lax1.f**: simplified version of the above program containing just Lax method;
 
-- **test2.cpp**: solves the *advection equation du/dt= -c\*du/dx* with a FTCS scheme, the output is then written on a file named output.txt and can be visualised 
-- **test3.cpp**: extends the previous experiment to *advection-diffusion du/dt = -du/dx + nu\*d^2u/dx^2* with periodic boundaries implemented, the expected physical behavior is 1) advection transports the wave 2) diffusion smooths it 3) amplitude gradually decreases;
-- **burgers_simplified.cpp**: solves the *advection equation du/dt= -c\*du/dx* with a FTCS scheme, the output is then written on a file named input.txt and can be visualised 
-- **burgers_correct.cpp**: solves linear *advection-diffusion equation du/dt + c\*du/dx = nu\*d^2u/dx^2*
-- **1D_visualization.py**: reads output.txt and plots one curve every 1000 time frames;
+- **test2.cpp**: solves the *advection equation du/dt= -c\*du/dx* with a FTCS scheme, the output is then written on a file named output.txt and can be visualized with the python script **test2_visualization.py**;
+
+- **burgers_simplified.cpp**: solves the *advection equation du/dt= -c\*du/dx* with a FTCS scheme, the output is then written on a file named input.txt and can be visualised, the result can be visualized with **test2_visualization.py**;
+- **burgers_correct.cpp**: solves linear *advection-diffusion equation du/dt + c\*du/dx = 0*, the output.txt can be visualized with test2_visualization.py, changing the lenght of the domain to look at in the script;
+
 - **test_burgers_RK4.cpp**: solve the actual *viscous nonlinear Burgers equation du/dt+u\*du/dx=nu\*d^2u/dx^2*, it uses centered spatial differences and *fouth-order Runge-Kutta*;
 - **visualization_w-FFT.py**: animates two panels, one with the evolving spatial wave and another with its FFT amplitude spectrum on a log scale;
-- **test2_visualization**: intended to visualize test2.cpp or burgers_simplified.cpp;
+
 
 ## - Markov chain Monte Carlo methods
 - **simple-sampling.py**:

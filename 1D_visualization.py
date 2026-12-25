@@ -25,7 +25,7 @@ t = np.linspace(0, T, len(u))
 
 # Plotta alcuni istanti temporali (es. ogni 1000 passi)
 plt.figure(figsize=(10, 6))
-for k in range(0, len(u), 1000):  # Plotta ogni 1000 passi temporali
+for k in range(0, len(u), 10000):  # Plotta ogni 1000 passi temporali
     plt.plot(x, u[k], label=f"t = {k * dt:.3f}")
 plt.xlabel("x")
 plt.ylabel("u(x,t)")

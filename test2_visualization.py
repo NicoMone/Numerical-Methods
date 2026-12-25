@@ -22,13 +22,17 @@ if frame:
     frames.append(np.array(frame))
 
 N = len(frames[0])
-x = np.linspace(0, 2*np.pi, N)
+# per burgers_simple.cpp, L = 2*pi, quindi x va da 0 a 2*pi
+#x = np.linspace(0, 2*np.pi, N) 
+# per burgers_v2.cpp, L = 8*pi, quindi x va da 0 a 8*pi
+x = np.linspace(0, 8*np.pi, N)
 
 fig, ax = plt.subplots()
 line, = ax.plot([], [])
 
 def init():
-    ax.set_xlim(0, 2*np.pi)
+    #ax.set_xlim(0, 2*np.pi)
+    ax.set_xlim(0, 8*np.pi)
     ax.set_ylim(-1.5, 1.5)
     return line,
 
@@ -38,7 +42,7 @@ def animate(k):
 
 ani = animation.FuncAnimation(
     fig, animate, init_func=init, frames=len(frames),
-    interval=10, blit=True
+    interval=5, blit=True
 )
 
 plt.show()

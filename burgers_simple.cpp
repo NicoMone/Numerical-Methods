@@ -13,8 +13,8 @@ int main()  {
     const double pi = 3.14159265358979323846;
     //float XX[N], tt[M];
     double ff[M][N];
-    const double L = 2*pi, dx= L / N;
-    const double T = 10.0, dt= T / M;
+    const double c=1.0, L = 2*pi, dx= L / N;
+    const double T = 1.0, dt= T / M;
 
     for(int j=0; j<N; j++){                 // carico inizialmente la condizione iniziale u(x, t=0)
         ff[0][j] = sin( 2* j * dx ) +  sin( 10 * j * dx ) / 8 ;
@@ -31,12 +31,12 @@ int main()  {
             // Ho spostato la derivata direttamente qui dentro
             double ksucc = (ff[k-1][i+1] - ff[k-1][i-1]) / (2 * dx);
 
-            ff[k][i] = ff[k-1][i] + dt*ksucc; 
+            ff[k][i] = ff[k-1][i] - c*dt*ksucc; 
         }
         
         // condizioni al contorno
-        ff[k][0] = ff[k-1][0] + dt * ( ff[k-1][1] - ff[k-1][N-1] ) / ( 2 * dx );               
-        ff[k][N-1] = ff[k-1][N-1] + dt * ( ff[k-1][0] - ff[k-1][N-2] ) / ( 2 * dx );
+        ff[k][0] = ff[k-1][0] - c*dt * ( ff[k-1][1] - ff[k-1][N-1] ) / ( 2 * dx );               
+        ff[k][N-1] = ff[k-1][N-1] - c*dt * ( ff[k-1][0] - ff[k-1][N-2] ) / ( 2 * dx );
     }
  
     // SALVATAGGIO SU FILE PER PYTHON
